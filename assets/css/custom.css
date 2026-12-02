@@ -63,10 +63,71 @@ section:first-of-type {
 }
 
 /* Keep the existing publication layouts, with less space between the two lists. */
+
+/* ============================================================
+   Biography: tighten spacing below Download CV
+   ============================================================ */
+.resume-biography .mb-16:has(a[href*=".pdf"]) {
+  margin-bottom: 2rem !important;
+}
+.blox-resume-biography-3 {
+  padding-bottom: 2rem !important;
+}
+
+/* ============================================================
+   Awards: compact cards, match biography/publications padding
+   ============================================================ */
+.blox-resume-awards .w-full.p-6.bg-white {
+  padding: 0.65rem 1rem !important;
+}
+.blox-resume-awards .w-full.flex.flex-col.gap-6 {
+  gap: 0.5rem !important;
+}
+.blox-resume-awards h5 {
+  font-size: 0.95rem !important;
+  margin-bottom: 0.1rem !important;
+}
+.blox-resume-awards .block.mb-3.text-sm {
+  margin-bottom: 0.15rem !important;
+}
+.blox-resume-awards .mb-3.font-normal.text-gray-500 {
+  margin-bottom: 0 !important;
+  font-size: 0.8rem !important;
+}
+.blox-resume-awards .mb-6.text-3xl {
+  font-size: 1.75rem !important;
+  margin-bottom: 1.25rem !important;
+}
 #papers {
   padding-bottom: 2rem !important;
 }
 
 #recent-publications {
   padding-top: 2rem !important;
+}
+
+/* 简介里的实验室/导师链接：保持粗体，用主题色 + 下划线，一眼能看出可点击 */
+.bio-text a {
+  font-weight: 700 !important;
+  color: var(--color-primary-600) !important;
+  text-decoration: underline !important;
+  text-decoration-color: var(--color-primary-300) !important;
+  text-decoration-thickness: 2px !important;
+  text-underline-offset: 3px !important;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.bio-text a:hover {
+  color: var(--color-primary-800) !important;
+  text-decoration-color: var(--color-primary-600) !important;
+}
+
+.dark .bio-text a {
+  color: var(--color-primary-300) !important;
+  text-decoration-color: var(--color-primary-500) !important;
+}
+
+.dark .bio-text a:hover {
+  color: var(--color-primary-200) !important;
+  text-decoration-color: var(--color-primary-300) !important;
 }

@@ -9,10 +9,15 @@
 
 {{ $view := .Params.view | default "citation" }}
 {{ $block := . }}
-{{/* Publications live in nested bundles; list papers rather than category folders. */}}
+{{/* Publications live in nested bundles; group them by research direction. */}}
 {{ $papers := .RegularPagesRecursive.ByDate.Reverse }}
-{{ $paginator := .Paginate $papers 20 }}
-{{ $config := dict "columns" (.Params.columns | default 2) "len" (len $paginator.Pages) }}
+{{ $config := dict "columns" (.Params.columns | default 2) "len" (len $papers) }}
+
+{{ $groups := slice
+  (dict "title" "1. 3D Point Cloud Representation & Semantic Understanding" "slugs" (slice "flexpt-aaai-2027" "unid-shift" "geoopen3d-isprs-2026" "dstinet-tgrs-2026" "pvcp-jag-2024" "sptnet-tgrs-2024" "lpcc-pr-2023" "mmt-spdc-2023"))
+  (dict "title" "2. Multimodal Spatial Reasoning & Urban Intelligence" "slugs" (slice "citystar-neurips-2026" "urbanchange-isprs-2026" "chat3d-isprs-2024"))
+  (dict "title" "3. 3D Reconstruction & Scene Modeling" "slugs" (slice "geopano-neurips-2026" "holo360d" "skyanchor-sa-2026" "bsl-eccv-2026" "tdmsl-bitp-2024" "sfpm-tgrs-2023"))
+}}
 
 {{ range $papers }}
   {{ if isset .Params "author_notes" }}
@@ -22,12 +27,21 @@
 {{ end }}
 
 <div class="flex flex-col items-center">
-  {{ partial "functions/render_view" (dict "fragment" "start" "page" $block "item" . "view" $view "config" $config) }}
-  {{ range $index, $item := $paginator.Pages }}
-    {{ partial "functions/render_view" (dict "page" . "item" . "view" $view "index" $index "config" $config) }}
+  {{ range $groups }}
+    {{ $g := . }}
+    <div class="mt-10 container max-w-3xl w-full">
+    <h2 id="{{ anchorize $g.title }}" class="mb-3 text-2xl font-bold text-gray-900 dark:text-white">{{ $g.title }}</h2>
+    <div class="flex flex-col space-y-3">
+    {{ range $slug := $g.slugs }}
+      {{ range $index, $item := $papers }}
+        {{ if eq $item.File.ContentBaseName $slug }}
+          {{ partial "functions/render_view" (dict "page" $item "item" $item "view" $view "index" $index "config" $config) }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+    </div>
+    </div>
   {{ end }}
-  {{ partial "functions/render_view" (dict "fragment" "end" "page" $block "item" . "view" $view) }}
-  {{ partial "components/paginator" . }}
 </div>
 
 {{ end }}

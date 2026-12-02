@@ -30,9 +30,9 @@ role: PhD Student  # 职位名称，显示在 bio 开头
 # bio 会被用在首页、关于页面等处
 # 使用 | 表示多行字符串，支持 Markdown 格式
 bio: |
-  I am currently a Ph.D. candidate at the **Ai4City-Lab, Urban Governance and Design Thrust, Society Hub, The Hong Kong University of Science and Technology (Guangzhou)**, under the supervision of **Prof. Wufan Zhao** and **Prof. Yuan Liu**. Prior to this, I obtained my Master's degree from the **School of Geospatial Engineering and Science, Sun Yat-sen University**, where I was advised by **Prof. Wuming Zhang** and **Prof. Yiping Chen**.
+  I am currently a Ph.D. candidate at the **[Ai4City-Lab](https://www.ai4dcity.com/), Urban Governance and Design Thrust, Society Hub, The Hong Kong University of Science and Technology (Guangzhou)**, under the supervision of **[Prof. Wufan Zhao](https://www.ai4dcity.com/team/)** and **[Prof. Yuan Liu](https://liuyuan-pal.github.io/index.html)**. Prior to this, I obtained my Master's degree in **Photogrammetry and Remote Sensing** from the **School of Geospatial Engineering and Science, Sun Yat-sen University**, where I was advised by **[Prof. Wuming Zhang](https://sges.sysu.edu.cn/teacher/377)** and **[Prof. Yiping Chen](https://sysu-3dstailab.github.io/3DSTAILab/)**.
 
-  My research focuses on **3D visual perception**, **intelligent interpretation and processing of point cloud data**, and **multi-modal urban foundation models**. I am particularly interested in bridging geometric understanding with semantic reasoning in large-scale urban environments, with an emphasis on **open-vocabulary learning**, **training-free paradigms**, and **cross-modal fusion between 2D and 3D data**.
+  My research spans three directions: **[3D point cloud representation and semantic understanding](#3d-point-cloud-representation--semantic-understanding)**, **[multimodal spatial reasoning and urban intelligence](#multimodal-spatial-reasoning--urban-intelligence)**, and **[3D reconstruction and scene modeling](#3d-reconstruction--scene-modeling)**. I focus on building open-vocabulary, training-free paradigms that bridge geometric understanding with language-grounded reasoning across large-scale urban environments, with a particular emphasis on cross-modal fusion of 2D imagery, 3D point clouds, and natural language for scalable city-level analysis.
 
   My goal is to develop **scalable, interpretable, and generalizable AI systems** for urban analysis, enabling applications such as **digital twin construction**, **urban scene understanding**, and **intelligent infrastructure management**.
 
@@ -41,12 +41,15 @@ bio: |
 # 可以填写多个机构，会显示在姓名下方
 affiliations:
   - name: Ai4City-Lab, Urban Governance and Design Thrust, Society Hub, The Hong Kong University of Science and Technology (Guangzhou)  # 机构名称
-    url: http://ai4dcity.com/ # 机构官网链接
+    url: https://www.ai4dcity.com/ # 机构官网链接
 
 # === 外部链接 ===
 # 添加你的社交媒体、学术主页等链接
 links:
-  - icon: academicons/github
+  - icon: hero/envelope
+    url: mailto:szhang240@connect.hkust-gz.edu.cn
+    label: Email
+  - icon: brands/github
     url: https://github.com/shuaizhang69
   - icon: academicons/researchgate
     url: https://www.researchgate.net/profile/Shuai-Zhang-194/research
@@ -60,21 +63,20 @@ links:
 # === 研究兴趣 ===
 # 显示在个人页面的标签列表
 interests:
-  - 3D Vision and Geometric Representation
-  - City-Scale 3D Scene Modeling
-  - Point Cloud Learning and Feature Encoding
-  - 3D Scene Parsing and Structural Analysis
-  - Open-Vocabulary 3D Segmentation 
-  - Open-World Semantic Inference in 3D
-  - Multimodal Urban Data Fusion
-  - Urban Foundation Models and Spatial AI
-  - Training-Free and Data-Efficient Learning Paradigms
-  - Geometry-Guided Spatial Reasoning
-  - Forestry Point Cloud Analysis and Tree Modeling
+  - 3D Point Cloud Representation & Semantic Understanding
+  - Open-Vocabulary 3D Scene Parsing
+  - Multimodal Urban Spatial Reasoning
+  - Training-Free & Data-Efficient Learning
+  - Urban Foundation Models & Spatial AI
+  - 3D Reconstruction & Scene Modeling
 
 # === 教育经历 ===
 # 从最新到最旧排列
 education:
+  - degree: Joint PhD in ISD (Division of Integrative Systems and Design)
+    institution: The Hong Kong University of Science and Technology.
+    start: 2027-01
+    end: --
   - degree:  PhD in UGOD (URBAN GOVERNANCE AND DESIGN) # 如 "博士，计算机科学" 或 "PhD in Computer Science"
     institution: The Hong Kong University of Science and Technology (Guangzhou).
     start: 2024-09  # 开始日期，格式 YYYY-MM-DD
@@ -85,7 +87,7 @@ education:
     #   text: 按钮文字
     #   url: /path/to/document.pdf
     #   icon: hero/arrow-down-tray  # 图标
-  - degree:  M.S in Remote Sensing and Geoinformation Engineering # 如 "博士，计算机科学" 或 "PhD in Computer Science"
+  - degree: M.S. in Photogrammetry and Remote Sensing
     institution: SUN YAT-SEN UNIVERSITY 
     start: 2021-09  # 开始日期，格式 YYYY-MM-DD
     end: 2024-06    # 结束日期
@@ -146,10 +148,35 @@ education:
 #     level: 5
 #     label: 母语
 
-# # === 获奖情况 ===
-# awards:
-#   - title: 奖项名称
-#     awarder: 颁奖机构
-#     date: "2022-12-01"
-#     summary: 简述获奖原因
-#     icon: hero/trophy  # 图标
+awards:
+  - title: Grand Prize, LoD2 Building Reconstruction Track
+    awarder: Point Cloud Data Processing Competition, 10th National LiDAR Conference
+    date: "2026-01-01"
+    icon: hero/trophy
+    summary: First place in the LoD2 building reconstruction track.
+  - title: Outstanding Poster Award, 4th Songshan Remote Sensing Forum
+    awarder: 2026 National Doctoral Academic Forum in Surveying, Mapping and Remote Sensing
+    date: "2026-01-01"
+    icon: hero/academic-cap
+    summary: "Poster: OpenALS: A Training-Free Open-Vocabulary Semantic Segmentation Framework for Urban Airborne LiDAR Point Clouds."
+  - title: Second Prize, Railway Point Cloud Semantic Segmentation Track
+    awarder: Point Cloud Data Processing Competition, 9th National LiDAR Conference
+    date: "2025-01-01"
+    icon: hero/trophy
+  - title: Outstanding Master's Thesis
+    awarder: Sun Yat-sen University
+    date: "2024-06-01"
+    icon: hero/academic-cap
+  - title: Grand Prize, Fine-Grained Roadside Tree Extraction Track
+    awarder: Data Processing Competition, 7th National LiDAR Conference
+    date: "2023-01-01"
+    icon: hero/trophy
+  - title: First-Class Scholarships (3 consecutive years)
+    awarder: Sun Yat-sen University
+    date: "2023-01-01"
+    icon: hero/star
+    summary: Awarded in 2021, 2022 and 2023.
+  - title: Outstanding Graduate
+    awarder: Shandong University of Science and Technology
+    date: "2021-06-01"
+    icon: hero/academic-cap
