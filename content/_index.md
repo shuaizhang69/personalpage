@@ -158,7 +158,7 @@ sections:
 
         ## Publications
 
-        <div class="pub-section">
+        <div class="pub-section" id="3d-point-cloud-representation--semantic-understanding">
         <div class="pub-section-header">
           <div>
             <div class="pub-section-title">🧊 3D Point Cloud Representation &amp; Semantic Understanding</div>
@@ -211,7 +211,7 @@ sections:
         </div>
         </div>
 
-        <div class="pub-section">
+        <div class="pub-section" id="multimodal-spatial-reasoning--urban-intelligence">
         <div class="pub-section-header">
           <div>
             <div class="pub-section-title">🏙️ Multimodal Spatial Reasoning &amp; Urban Intelligence</div>
@@ -254,7 +254,7 @@ sections:
         </div>
         </div>
 
-        <div class="pub-section">
+        <div class="pub-section" id="3d-reconstruction--scene-modeling">
         <div class="pub-section-header">
           <div>
             <div class="pub-section-title">🌐 3D Reconstruction &amp; Scene Modeling</div>
