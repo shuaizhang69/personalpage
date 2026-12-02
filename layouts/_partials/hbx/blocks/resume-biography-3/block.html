@@ -213,7 +213,16 @@
           {{ with $pronouns }}
             <p class="text-lg text-gray-600 dark:text-gray-400">({{ . }})</p>
           {{ end }}
-          
+
+          {{/* Email display */}}
+          {{ range $profile.links }}
+            {{ if eq .icon "hero/envelope" }}
+              <p class="text-base text-gray-600 dark:text-gray-400 mt-1">
+                <a href="{{ .url }}" class="hover:text-primary-600 dark:hover:text-primary-400">{{ strings.TrimPrefix "mailto:" .url }}</a>
+              </p>
+            {{ end }}
+          {{ end }}
+
           {{ $role_text := "" }}
           {{ with $profile.role }}
             {{ if eq (printf "%T" .) "string" }}
