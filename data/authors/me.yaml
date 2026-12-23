@@ -24,7 +24,7 @@ postnominals:
 # === 状态与角色 ===
 status:
   icon: "💻"  # 状态图标，可选：☕️ (available), 🏖️ (vacation), 🤙 (contact)
-role: PhD Student  # 职位名称，显示在 bio 开头
+role: PhD Candidate  # 职位名称，显示在 bio 开头
 
 # === 个人简介 ===
 # bio 会被用在首页、关于页面等处

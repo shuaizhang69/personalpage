@@ -14,9 +14,9 @@
 {{ $config := dict "columns" (.Params.columns | default 2) "len" (len $papers) }}
 
 {{ $groups := slice
-  (dict "title" "1. 3D Point Cloud Representation & Semantic Understanding" "slugs" (slice "flexpt-aaai-2027" "unid-shift" "geoopen3d-isprs-2026" "dstinet-tgrs-2026" "pvcp-jag-2024" "sptnet-tgrs-2024" "lpcc-pr-2023" "mmt-spdc-2023"))
-  (dict "title" "2. Multimodal Spatial Reasoning & Urban Intelligence" "slugs" (slice "citystar-neurips-2026" "urbanchange-isprs-2026" "chat3d-isprs-2024"))
-  (dict "title" "3. 3D Reconstruction & Scene Modeling" "slugs" (slice "geopano-neurips-2026" "holo360d" "skyanchor-sa-2026" "bsl-eccv-2026" "tdmsl-bitp-2024" "sfpm-tgrs-2023"))
+  (dict "title" "1. 3D Point Cloud Representation & Semantic Understanding" "slugs" (slice "flexpt-aaai-2027" "unid-shift" "geoopen3d-isprs-2026" "pvcp-jag-2024" "sptnet-tgrs-2024" "lpcc-pr-2023" "mmt-spdc-2023"))
+  (dict "title" "2. Multimodal Spatial Reasoning & Urban Intelligence" "slugs" (slice "citygrasp-iclr-2027" "citystar-neurips-2026" "urbanchange-isprs-2026" "dstinet-tgrs-2026" "chat3d-isprs-2024"))
+  (dict "title" "3. 3D Reconstruction & Scene Modeling" "slugs" (slice "panodpg-iclr-2027" "vibearena-iclr-2027" "geopano-neurips-2026" "holo360d" "skyanchor-sa-2026" "bsl-eccv-2026" "tdmsl-bitp-2024" "sfpm-tgrs-2023"))
 }}
 
 {{ range $papers }}

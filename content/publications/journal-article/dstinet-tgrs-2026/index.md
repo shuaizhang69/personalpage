@@ -37,7 +37,7 @@ featured: false
 
 links:
   - type: doi
-    url: https://doi.org/10.1109/TGRS.2026.4404814
+    url: https://doi.org/10.1109/TGRS.2026.3669158
 #   - type: code
 #     url: ""
 #   - type: dataset

@@ -1,0 +1,42 @@
+{{ if .IsHome }}
+<script>
+  document.querySelectorAll('#papers .pub-section').forEach(section => {
+    const row = section.querySelector('.pub-scroll');
+    const link = section.querySelector('.pub-all-link');
+    const actions = document.createElement('div');
+    actions.className = 'pub-actions';
+    link.before(actions);
+    actions.append(link);
+
+    function addButton(label, symbol, direction) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-label', label);
+      button.textContent = symbol;
+      button.addEventListener('click', () => {
+        // The last scroll position can fall between two card starts.
+        const starts = Array.from(row.children, card => card.offsetLeft - row.firstElementChild.offsetLeft);
+        const target = direction > 0
+          ? starts.find(left => left > row.scrollLeft + 1)
+          : starts.reverse().find(left => left < row.scrollLeft - 1);
+        row.scrollTo({
+          left: target ?? (direction > 0 ? row.scrollWidth : 0),
+          behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+        });
+      });
+      actions.append(button);
+      return button;
+    }
+
+    const prev = addButton('Previous publication', '‹', -1);
+    const next = addButton('Next publication', '›', 1);
+    function updateButtons() {
+      prev.disabled = row.scrollLeft <= 1;
+      next.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 1;
+    }
+    row.addEventListener('scroll', updateButtons, { passive: true });
+    new ResizeObserver(updateButtons).observe(row);
+    updateButtons();
+  });
+</script>
+{{ end }}

@@ -62,16 +62,73 @@ section:first-of-type {
   padding-top: 2rem !important;
 }
 
-/* Keep the existing publication layouts, with less space between the two lists. */
-
-/* ============================================================
-   Biography: tighten spacing below Download CV
-   ============================================================ */
+/* 避免 CV 按钮、简介容器和首页区块的底部间距叠加 */
 .resume-biography .mb-16:has(a[href*=".pdf"]) {
-  margin-bottom: 2rem !important;
+  margin-bottom: 0;
+}
+.blox-resume-biography-3 .resume-biography {
+  padding-bottom: 1.5rem;
 }
 .blox-resume-biography-3 {
-  padding-bottom: 2rem !important;
+  padding-bottom: 0 !important;
+}
+
+#news {
+  padding-block: 1.25rem !important;
+}
+#news .news-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#news h2 {
+  margin-bottom: 1.25rem !important;
+}
+#news .news-toggle {
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+#news .news-toggle:hover { background: var(--color-primary-50); }
+.dark #news .news-toggle:hover { background: var(--color-gray-800); }
+#news .news-list {
+  position: relative;
+  max-height: 15rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-primary-300) transparent;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+#news .news-list li {
+  display: grid;
+  grid-template-columns: 7.25rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.15rem 1rem;
+  padding: 0.5rem 0.75rem 0.5rem 0;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+#news time {
+  color: var(--color-gray-600);
+  font-size: 0.9rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+#news a {
+  color: var(--color-primary-600);
+  font-weight: 600;
+  text-decoration: none;
+}
+#news a:hover { text-decoration: underline; }
+.dark #news time { color: var(--color-gray-400); }
+.dark #news a { color: var(--color-primary-400); }
+@media (max-width: 40rem) {
+  #news .news-list li { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ============================================================
@@ -99,7 +156,116 @@ section:first-of-type {
   margin-bottom: 1.25rem !important;
 }
 #papers {
+  padding-top: 1.5rem !important;
   padding-bottom: 2rem !important;
+}
+
+/* 首页各区块与 CV 使用相同的边距和最大宽度 */
+:is(#papers, #awards, #service) > .max-w-prose {
+  max-width: none;
+  padding-inline: 1rem;
+}
+
+:is(#news, #papers, #awards, #service) .prose {
+  width: 100%;
+  max-width: var(--container-7xl);
+}
+
+:is(#news, #papers, #awards, #service) { scroll-margin-top: 5rem; }
+
+#papers .pub-section:last-child {
+  margin-bottom: 0;
+}
+
+#awards {
+  padding-bottom: 2rem !important;
+}
+
+#awards, #service {
+  padding-top: 1.5rem !important;
+}
+
+#awards .awards-list, #service .reviewer-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 2px solid var(--color-primary-200);
+}
+
+#awards .awards-list li, #service .reviewer-list > div {
+  display: grid;
+  align-items: baseline;
+  gap: 0.25rem 1.25rem;
+  padding: 1rem 0;
+  margin: 0;
+  border-bottom: 1px solid var(--color-gray-200);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+#awards .awards-list li {
+  grid-template-columns: 4.75rem minmax(0, 1fr) minmax(0, 1.06fr);
+  text-wrap: balance;
+}
+
+#service .reviewer-list > div {
+  grid-template-columns: 12rem minmax(0, 1fr);
+}
+
+#service :is(dt, dd) {
+  margin: 0;
+  padding: 0;
+}
+
+#service dt {
+  color: var(--color-primary-600);
+  font-weight: 600;
+}
+
+#service dd {
+  color: var(--tw-prose-headings);
+  text-wrap: balance;
+}
+
+#awards .award-year {
+  color: var(--color-primary-600);
+  font-weight: 600;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+#awards .award-name {
+  color: var(--tw-prose-headings);
+  font-weight: 600;
+}
+
+#awards .award-org {
+  color: var(--color-gray-600);
+  font-size: 0.875rem;
+}
+
+.dark #awards .awards-list, .dark #service .reviewer-list { border-color: var(--color-primary-800); }
+.dark #awards .awards-list li, .dark #service .reviewer-list > div { border-color: var(--color-gray-700); }
+.dark #awards .award-year, .dark #service dt { color: var(--color-primary-400); }
+.dark #awards .award-org { color: var(--color-gray-400); }
+
+@media (max-width: 64rem) {
+  #awards .awards-list li {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    column-gap: 0.75rem;
+  }
+  #awards .award-org { grid-column: 2; }
+}
+
+@media (max-width: 42rem) {
+  #service .reviewer-list > div { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 30rem) {
+  :is(#awards, #service) h2 { font-size: clamp(1.6rem, 8vw, 2.25rem) !important; }
+  #awards .awards-list li { grid-template-columns: minmax(0, 1fr); }
+  #awards .award-org { grid-column: 1; }
 }
 
 #recent-publications {
