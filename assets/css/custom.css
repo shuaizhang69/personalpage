@@ -76,24 +76,26 @@ section:first-of-type {
 #news {
   padding-block: 1.25rem !important;
 }
-#news .news-heading {
+.scroll-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.5rem;
 }
-#news h2 {
+#news h2, #awards h2 {
   margin-bottom: 1.25rem !important;
 }
-#news .news-toggle {
+.scroll-toggle {
+  flex-shrink: 0;
   font-size: 0.875rem;
   font-weight: 600;
   padding: 0.5rem 0.75rem;
   border-radius: 0.5rem;
   cursor: pointer;
 }
-#news .news-toggle:hover { background: var(--color-primary-50); }
-.dark #news .news-toggle:hover { background: var(--color-gray-800); }
-#news .news-list {
+.scroll-toggle:hover { background: var(--color-primary-50); }
+.dark .scroll-toggle:hover { background: var(--color-gray-800); }
+.scroll-list {
   position: relative;
   max-height: 15rem;
   overflow-y: auto;
@@ -102,6 +104,58 @@ section:first-of-type {
   list-style: none;
   margin: 0;
   padding: 0;
+}
+#awards .awards-list {
+  max-height: calc(13.7rem + 6px);
+  padding-right: 0.75rem;
+}
+.research-interests {
+  container-type: inline-size;
+}
+.research-interests .scroll-toggle {
+  font-size: 0.75rem;
+  padding-inline: 0.25rem;
+}
+#interest-list {
+  --interest-height: calc(2rem + 2px);
+  max-height: calc(4 * var(--interest-height));
+  text-align: center;
+}
+#interest-list li {
+  display: grid;
+  place-items: center;
+  min-height: var(--interest-height);
+  padding: 0.25rem;
+}
+@container (max-width: 24rem) {
+  #interest-list {
+    --interest-height: calc(3rem + 2px);
+    max-height: calc(3 * var(--interest-height));
+  }
+}
+@container (max-width: 15rem) {
+  #interest-list { --interest-height: calc(4rem + 2px); }
+}
+#interest-list a {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 1.25rem;
+  border: 1px solid var(--color-primary-200);
+  background: var(--color-primary-50);
+  color: var(--color-primary-800);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  text-wrap: balance;
+}
+.dark #interest-list a {
+  color: var(--color-primary-200);
+  border-color: var(--color-primary-800);
+  background: var(--color-gray-800);
+}
+#interest-list a:is(:hover, :focus-visible) {
+  color: white;
+  background: var(--color-primary-600);
 }
 #news .news-list li {
   display: grid;
@@ -171,7 +225,9 @@ section:first-of-type {
   max-width: var(--container-7xl);
 }
 
-:is(#news, #papers, #awards, #service) { scroll-margin-top: 5rem; }
+:is(#news, #papers, #awards, #service), #papers .pub-section {
+  scroll-margin-top: 6rem;
+}
 
 #papers .pub-section:last-child {
   margin-bottom: 0;
@@ -251,6 +307,7 @@ section:first-of-type {
 .dark #awards .award-org { color: var(--color-gray-400); }
 
 @media (max-width: 64rem) {
+  #awards .awards-list { max-height: 19rem; }
   #awards .awards-list li {
     grid-template-columns: 4.5rem minmax(0, 1fr);
     column-gap: 0.75rem;
@@ -263,7 +320,10 @@ section:first-of-type {
 }
 
 @media (max-width: 30rem) {
-  :is(#awards, #service) h2 { font-size: clamp(1.6rem, 8vw, 2.25rem) !important; }
+  #service h2 { font-size: clamp(1.6rem, 8vw, 2.25rem) !important; }
+  #awards h2 { font-size: clamp(1.4rem, 7.25vw, 2rem) !important; }
+  #awards .scroll-heading { flex-wrap: wrap; gap: 0; }
+  #awards .scroll-toggle { margin-left: auto; padding-inline: 0.25rem; }
   #awards .awards-list li { grid-template-columns: minmax(0, 1fr); }
   #awards .award-org { grid-column: 1; }
 }

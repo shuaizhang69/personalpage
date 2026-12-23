@@ -1,10 +1,10 @@
 <div class="px-4">
   <div class="prose prose-slate lg:prose-xl dark:prose-invert mx-auto">
-    <div class="news-heading">
+    <div class="scroll-heading">
       <h2 id="news-title">{{ .wcBlock.content.title }}</h2>
-      <button type="button" class="news-toggle" aria-controls="news-list" hidden></button>
+      <button type="button" class="scroll-toggle" aria-controls="news-list" hidden></button>
     </div>
-    <ul class="news-list" id="news-list" role="list" tabindex="0" aria-labelledby="news-title">
+    <ul class="news-list scroll-list" id="news-list" role="list" tabindex="0" aria-labelledby="news-title">
       {{ range sort .wcBlock.content.items "date" "desc" }}
         <li>
           <time datetime="{{ .date }}">[{{ .date }}]</time>
@@ -14,47 +14,3 @@
     </ul>
   </div>
 </div>
-<script>
-  (() => {
-    const list = document.getElementById('news-list');
-    const toggle = document.querySelector('#news .news-toggle');
-    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    let playing = !reducedMotion.matches;
-    let timer;
-
-    function advance() {
-      if (document.hidden || list.matches(':hover, :focus-within')) return;
-      const bounds = list.getBoundingClientRect();
-      if (bounds.top + bounds.height / 2 < 0 || bounds.bottom - bounds.height / 2 > innerHeight) return;
-      const atEnd = list.scrollTop + list.clientHeight >= list.scrollHeight - 1;
-      const next = Array.from(list.children).find(row => row.offsetTop > list.scrollTop + 1);
-      list.scrollTo({
-        top: atEnd || !next ? 0 : next.offsetTop,
-        behavior: atEnd || reducedMotion.matches ? 'instant' : 'smooth'
-      });
-    }
-
-    function update() {
-      clearInterval(timer);
-      toggle.hidden = list.scrollHeight <= list.clientHeight;
-      toggle.textContent = playing ? 'Ⅱ  Pause' : '▶  Play';
-      toggle.setAttribute('aria-label', playing ? 'Pause news scrolling' : 'Play news scrolling');
-      if (playing && !toggle.hidden) timer = setInterval(advance, 4000);
-    }
-
-    toggle.addEventListener('click', () => {
-      playing = !playing;
-      update();
-    });
-    reducedMotion.addEventListener('change', () => {
-      if (reducedMotion.matches) playing = false;
-      update();
-    });
-    list.addEventListener('touchstart', () => {
-      playing = false;
-      update();
-    }, { passive: true });
-    new ResizeObserver(update).observe(list);
-    update();
-  })();
-</script>

@@ -411,16 +411,6 @@ sections:
         </div>
 
         <div class="pub-card">
-          <img class="pub-card-img" src="/publications/preprint/bsl-eccv-2026/featured.png" alt="SkyLume" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="pub-card-img-placeholder" style="display:none"></div>
-          <div class="pub-card-body">
-            <div class="pub-card-venue">ECCV 2026</div>
-            <div class="pub-card-title">SkyLume: A Large-Scale Multi-Illumination Aerial Benchmark for Urban Scene Reconstruction and Beyond</div>
-            <a class="pub-card-link" href="https://arxiv.org/pdf/2512.14200" target="_blank" rel="noopener">PDF ↗</a>
-          </div>
-        </div>
-
-        <div class="pub-card">
           <img class="pub-card-img" src="/publications/conference-paper/skyanchor-sa-2026/featured.png" alt="SkyAnchor" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
           <div class="pub-card-img-placeholder" style="display:none"></div>
           <div class="pub-card-body">
@@ -431,22 +421,32 @@ sections:
         </div>
 
         <div class="pub-card">
-          <img class="pub-card-img" src="/publications/preprint/holo360d/featured.png" alt="Holo360D" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="pub-card-img-placeholder" style="display:none"></div>
-          <div class="pub-card-body">
-            <div class="pub-card-venue">ECCV 2026</div>
-            <div class="pub-card-title">Holo360D: A Large-Scale Real-World Dataset with Continuous Trajectories for Advancing Panoramic 3D Reconstruction</div>
-            <a class="pub-card-link" href="https://arxiv.org/pdf/2604.22482" target="_blank" rel="noopener">PDF ↗</a>
-          </div>
-        </div>
-
-        <div class="pub-card">
           <img class="pub-card-img" src="/publications/conference-paper/geopano-neurips-2026/featured.png" alt="GeoPano" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
           <div class="pub-card-img-placeholder" style="display:none"></div>
           <div class="pub-card-body">
             <div class="pub-card-venue">NeurIPS 2026</div>
             <div class="pub-card-title">GeoPano: Towards Geometrically Accurate Panoramic 3D Reconstruction from a Single Panorama</div>
             <a class="pub-card-link" href="/publications/conference-paper/geopano-neurips-2026/" rel="noopener">More ↗</a>
+          </div>
+        </div>
+
+        <div class="pub-card">
+          <img class="pub-card-img" src="/publications/preprint/bsl-eccv-2026/featured.png" alt="SkyLume" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="pub-card-img-placeholder" style="display:none"></div>
+          <div class="pub-card-body">
+            <div class="pub-card-venue">ECCV 2026</div>
+            <div class="pub-card-title">SkyLume: A Large-Scale Multi-Illumination Aerial Benchmark for Urban Scene Reconstruction and Beyond</div>
+            <a class="pub-card-link" href="https://arxiv.org/pdf/2512.14200" target="_blank" rel="noopener">PDF ↗</a>
+          </div>
+        </div>
+
+        <div class="pub-card">
+          <img class="pub-card-img" src="/publications/preprint/holo360d/featured.png" alt="Holo360D" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="pub-card-img-placeholder" style="display:none"></div>
+          <div class="pub-card-body">
+            <div class="pub-card-venue">ECCV 2026</div>
+            <div class="pub-card-title">Holo360D: A Large-Scale Real-World Dataset with Continuous Trajectories for Advancing Panoramic 3D Reconstruction</div>
+            <a class="pub-card-link" href="https://arxiv.org/pdf/2604.22482" target="_blank" rel="noopener">PDF ↗</a>
           </div>
         </div>
 
@@ -468,9 +468,12 @@ sections:
     content:
       title: ''
       text: |-
-        ## Honors & Awards
+        <div class="scroll-heading">
+          <h2 id="honors--awards">Honors &amp; Awards</h2>
+          <button type="button" class="scroll-toggle" aria-controls="awards-list" hidden></button>
+        </div>
 
-        <ul class="awards-list">
+        <ul id="awards-list" class="awards-list scroll-list" role="list" tabindex="0" aria-labelledby="honors--awards">
           <li>
             <span class="award-year">2026</span>
             <span class="award-name">Grand Prize, LoD2 Building Reconstruction Track</span>

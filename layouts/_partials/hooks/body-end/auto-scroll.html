@@ -1,0 +1,47 @@
+{{ if .IsHome }}
+<script>
+  document.querySelectorAll('.scroll-toggle').forEach(toggle => {
+    const list = document.getElementById(toggle.getAttribute('aria-controls'));
+    const title = document.getElementById(list.getAttribute('aria-labelledby')).textContent;
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let playing = !reducedMotion.matches;
+    let timer;
+
+    function advance() {
+      if (document.hidden || list.matches(':hover, :focus-within')) return;
+      const bounds = list.getBoundingClientRect();
+      const center = bounds.top + bounds.height / 2;
+      if (center < 0 || center > innerHeight) return;
+      const atEnd = list.scrollTop + list.clientHeight >= list.scrollHeight - 1;
+      const next = Array.from(list.children).find(row => row.offsetTop > list.scrollTop + 1);
+      list.scrollTo({
+        top: atEnd || !next ? 0 : next.offsetTop,
+        behavior: atEnd || reducedMotion.matches ? 'instant' : 'smooth'
+      });
+    }
+
+    function update() {
+      clearInterval(timer);
+      toggle.hidden = list.scrollHeight <= list.clientHeight;
+      toggle.textContent = playing ? 'Ⅱ  Pause' : '▶  Play';
+      toggle.setAttribute('aria-label', (playing ? 'Pause ' : 'Play ') + title + ' scrolling');
+      if (playing && !toggle.hidden) timer = setInterval(advance, 4000);
+    }
+
+    toggle.addEventListener('click', () => {
+      playing = !playing;
+      update();
+    });
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) playing = false;
+      update();
+    });
+    list.addEventListener('touchstart', () => {
+      playing = false;
+      update();
+    }, { passive: true });
+    new ResizeObserver(update).observe(list);
+    update();
+  });
+</script>
+{{ end }}

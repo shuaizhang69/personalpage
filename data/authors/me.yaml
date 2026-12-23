@@ -63,12 +63,12 @@ links:
 # === 研究兴趣 ===
 # 显示在个人页面的标签列表
 interests:
-  - 3D Point Cloud Representation & Semantic Understanding
-  - Open-Vocabulary 3D Scene Parsing
-  - Multimodal Urban Spatial Reasoning
-  - Training-Free & Data-Efficient Learning
-  - Urban Foundation Models & Spatial AI
-  - 3D Reconstruction & Scene Modeling
+  - "[3D Point Cloud Representation & Semantic Understanding](#3d-point-cloud-representation--semantic-understanding)"
+  - "[Open-Vocabulary 3D Scene Parsing](#3d-point-cloud-representation--semantic-understanding)"
+  - "[Multimodal Urban Spatial Reasoning](#multimodal-spatial-reasoning--urban-intelligence)"
+  - "[Training-Free & Data-Efficient Learning](#3d-point-cloud-representation--semantic-understanding)"
+  - "[Urban Foundation Models & Spatial AI](#multimodal-spatial-reasoning--urban-intelligence)"
+  - "[3D Reconstruction & Scene Modeling](#3d-reconstruction--scene-modeling)"
 
 # === 教育经历 ===
 # 从最新到最旧排列
